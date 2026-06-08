@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מירית - מומחיות קלינית בגריאטריה</title>
+    <style>
+        :root {
+            --primary-color: #8A6D9F;
+            --secondary-color: #98D5CD;
+            --accent-color: #5A426E;
+            --text-color: #2C3E50;
+            --bg-light: #F7F9F9;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(138, 109, 159, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            max-height: 75px;
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .hero h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--accent-color);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            background-color: #b2e2dc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* About Section & Profile Image */
+        .about {
+            padding: 80px 20px;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10%;
+            box-shadow: 0 10px 25px rgba(90, 66, 110, 0.2);
+            border: 6px solid var(--secondary-color);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #4A5568;
+        }
+
+        /* Authority & Services */
+        .services {
+            padding: 80px 20px;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            color: var(--accent-color);
+            margin-bottom: 50px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 45px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(138, 109, 159, 0.15);
+        }
+
+        .card h3 {
+            color: var(--accent-color);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #4A5568;
+            font-size: 16px;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            padding: 90px 20px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .contact-cta h2 {
+            font-size: 34px;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+        }
+
+        .contact-cta p {
+            font-size: 18px;
+            color: #4A5568;
+            margin-bottom: 30px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        footer {
+            background-color: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-link">
+                <!-- נתיב אבסולוטי ומדויק ללוגו -->
+                <img src="file:///C:/Users/%D7%97%D7%9F%20%D7%A7%D7%A8%D7%99%D7%A6%D7%A8/Documents/%D7%A7%D7%95%D7%A8%D7%A1%20AI/logo.jpg.png" alt="מירית - חיוניות, הקשבה, תמיכה" class="logo-img">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#about">הגישה הקלינית</a></li>
+                    <li><a href="#services">שירותים לבני 65+</a></li>
+                    <li><a href="#contact">יצירת קשר</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>איכות חיים בגיל השלישי – מקצועיות מבוססת ראיות</h1>
+        <h2>חיוניות. הקשבה. תמיכה.</h2>
+        <p>ליווי, ייעוץ וניהול טיפול המותאמים במדויק לאתגרים ולצרכים של בני 65 ומעלה. מומחיות קלינית וחדשנות ששמות את האדם במרכז.</p>
+        <a href="#contact" class="btn">לתיאום פגישת ייעוץ</a>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <!-- נתיב אבסולוטי ומדויק לתמונת התדמית -->
+            <img src="file:///C:/Users/%D7%97%D7%9F%20%D7%A7%D7%A8%D7%99%D7%A6%D7%A8/Documents/%D7%A7%D7%95%D7%A8%D7%A1%20AI/profile.jpg.jpg" alt="מירית - אחות מומחית קלינית" class="profile-img">
+            <div class="about-text">
+                <h2>מומחיות קלינית וראייה כוללנית</h2>
+                <p>כאחות מומחית קלינית בגריאטריה ומרכזת קורס על-בסיסי, הגישה הטיפולית שלי נשענת על סטנדרטים רפואיים מחמירים וחדשנות מתמדת.</p>
+                <p>אני מאמינה שניהול טיפול נכון בגיל השלישי מחייב הבנה מעמיקה של התמונה הקלינית, לצד שילוב טכנולוגיות ופרקטיקות מבוססות ראיות (Evidence-Based Practice), כדי להעניק למטופלים ולמשפחותיהם את הביטחון והמענה המדויק ביותר.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>המעטפת המקצועית</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>ייעוץ וליווי גריאטרי מותאם אישית</h3>
+                <p>הערכה קלינית מקיפה ובניית תוכנית התערבות המבוססת על ידע עדכני, מתוך ראייה הוליסטית של המטופל וסביבתו.</p>
+            </div>
+            <div class="card">
+                <h3>חדשנות בניהול הטיפול</h3>
+                <p>שילוב של פתרונות מתקדמים וכלים חדשניים למעקב, הדרכה ושיפור איכות החיים למטופלים ולבני משפחתם.</p>
+            </div>
+            <div class="card">
+                <h3>הדרכה וייעוץ מקצועי</h3>
+                <p>הכוונה ומתן כלים קליניים ומעשיים למטפלים ולצוותים, תוך הישענות על ניסיון עשיר בריכוז קורסים והכשרות על-בסיסיות בגריאטריה.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-cta">
+        <h2>מוכנים לעשות את הצעד הבא?</h2>
+        <p>השאירו פרטים ונחזור אליכם בהקדם לשיחת היכרות בלתי מחייבת.</p>
+        <a href="mailto:contact@example.com" class="btn btn-outline">שלחו הודעה עכשיו</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 מירית - מומחיות קלינית בגריאטריה. כל הזכויות שמורות.</p>
+    </footer>
+
+</body>
+</html>
